@@ -14,15 +14,66 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </p>
     </div>
 
-    <!-- 3-Metre Track Schematic with Points A, B, C -->
+    <!-- 3-Metre Track Schematic with Points A, B, C and Autonomous Simulation Runner -->
     <div class="panel track-graphic-panel reveal">
-      <h3 class="panel-heading mono">// 3-Metre Linear Track Test Reference</h3>
+      <div class="track-panel-header">
+        <div>
+          <h3 class="panel-heading mono">// 3-Metre Linear Track Test Reference</h3>
+          <p class="track-panel-sub mono">Hardware Test Traversal Simulation · Autonomous Coil Commutation</p>
+        </div>
+
+        <!-- Standalone Simulation Controls -->
+        <div class="sim-toolbar">
+          <div class="sim-actions">
+            <button type="button" class="sim-btn sim-btn--primary" id="btn-sim-toggle" title="Run / Pause Test Traversal">
+              <span class="sim-icon" id="sim-toggle-icon">❚❚</span>
+              <span id="sim-toggle-text">Pause</span>
+            </button>
+            <button type="button" class="sim-btn sim-btn--ghost" id="btn-sim-reset" title="Reset to Point A (0.0 m)">
+              <span class="sim-icon">↺</span>
+              <span>Reset</span>
+            </button>
+          </div>
+
+          <div class="sim-presets" role="group" aria-label="Individual test case runs">
+            <button type="button" class="sim-step-btn" data-step="ab" title="Run TC-AMF-001: Traversal A → B (1.5 m)">TC-01 (A→B)</button>
+            <button type="button" class="sim-step-btn" data-step="bc" title="Run TC-AMF-002: Traversal B → C (3.0 m)">TC-02 (B→C)</button>
+            <button type="button" class="sim-step-btn" data-step="ca" title="Run TC-AMF-003: Full Reversal C → A (Return)">TC-03 (C→A)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Telemetry Banner -->
+      <div class="sim-telemetry-bar mono">
+        <div class="telemetry-chip">
+          <span class="status-indicator-dot running" id="sim-status-dot"></span>
+          <span class="telemetry-state-label" id="sim-status-label">RUNNING</span>
+        </div>
+        <div class="telemetry-chip">
+          <span class="telemetry-dim">POS:</span>
+          <strong class="telemetry-bright" id="sim-pos-readout">0.00 m</strong>
+        </div>
+        <div class="telemetry-chip">
+          <span class="telemetry-dim">COIL:</span>
+          <strong class="telemetry-bright" id="sim-coil-readout">COIL #01</strong>
+        </div>
+        <div class="telemetry-chip telemetry-phase">
+          <span class="telemetry-dim">TEST:</span>
+          <span class="telemetry-accent" id="sim-phase-readout">TC-AMF-001 (A → B)</span>
+        </div>
+        <div class="telemetry-chip telemetry-speed">
+          <span class="telemetry-dim">VEL:</span>
+          <strong class="telemetry-bright" id="sim-vel-readout">0.75 m/s</strong>
+        </div>
+      </div>
 
       <div class="track-schematic">
         <!-- Physical track bar -->
         <div class="track-line-wrapper">
           <div class="track-rail">
-            <!-- Animated Section Track Mover Bot -->
+            <div class="track-rail-glow" id="track-rail-glow"></div>
+
+            <!-- Standalone Animated Track Mover Bot (Independent of Page Scroll) -->
             <div class="section-mover-bot" id="section-mover-bot">
               <div class="section-bot-field"></div>
               <div class="section-bot-body">
@@ -30,13 +81,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
                 <span class="pole-plate"></span>
                 <span class="pole pole-s">S</span>
               </div>
-              <div class="section-bot-tag mono" id="section-bot-tag">0.0 m</div>
+              <div class="section-bot-tag mono" id="section-bot-tag">0.00 m</div>
             </div>
 
             <div class="track-stations">
               <!-- Point A -->
-              <div class="station-mark station-a">
-                <div class="station-pin"></div>
+              <div class="station-mark station-a" id="station-mark-a">
+                <div class="station-pin active" id="station-pin-a"></div>
                 <div class="station-info">
                   <span class="station-letter mono">POINT A</span>
                   <span class="station-coord mono">0.0 m</span>
@@ -45,8 +96,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               </div>
 
               <!-- Point B -->
-              <div class="station-mark station-b">
-                <div class="station-pin"></div>
+              <div class="station-mark station-b" id="station-mark-b">
+                <div class="station-pin" id="station-pin-b"></div>
                 <div class="station-info">
                   <span class="station-letter mono">POINT B</span>
                   <span class="station-coord mono">1.5 m</span>
@@ -55,8 +106,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               </div>
 
               <!-- Point C -->
-              <div class="station-mark station-c">
-                <div class="station-pin"></div>
+              <div class="station-mark station-c" id="station-mark-c">
+                <div class="station-pin" id="station-pin-c"></div>
                 <div class="station-info">
                   <span class="station-letter mono">POINT C</span>
                   <span class="station-coord mono">3.0 m</span>
@@ -208,12 +259,192 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   font-size: var(--text-sm);
   color: var(--phosphor);
   letter-spacing: 0.1em;
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-2);
 }
 
 .track-graphic-panel {
   margin-bottom: var(--space-8);
-  padding: var(--space-8) var(--space-6);
+  padding: var(--space-6) var(--space-6) var(--space-8);
+}
+
+.track-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.track-panel-sub {
+  font-size: 0.72rem;
+  color: var(--ink-caption);
+  letter-spacing: 0.05em;
+  margin-bottom: 0;
+}
+
+.sim-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.sim-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sim-btn {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.sim-btn--primary {
+  background: var(--phosphor-faint);
+  color: var(--phosphor-dim);
+  border: 1.5px solid var(--phosphor);
+}
+
+.sim-btn--primary:hover {
+  background: var(--phosphor);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.3);
+}
+
+.sim-btn--primary.paused {
+  background: #fef3c7;
+  color: var(--amber-dim);
+  border-color: var(--amber);
+}
+
+.sim-btn--primary.paused:hover {
+  background: var(--amber);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.3);
+}
+
+.sim-btn--ghost {
+  background: #ffffff;
+  color: var(--ink-secondary);
+  border: 1px solid var(--graticule-mid);
+}
+
+.sim-btn--ghost:hover {
+  background: var(--glass-deep);
+  color: var(--ink-primary);
+  border-color: var(--ink-caption);
+}
+
+.sim-presets {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--glass-deep);
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--graticule);
+}
+
+.sim-step-btn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: transparent;
+  border: none;
+  color: var(--ink-secondary);
+  padding: 4px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.sim-step-btn:hover {
+  background: #ffffff;
+  color: var(--phosphor-dim);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Live Telemetry Banner */
+.sim-telemetry-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  background: var(--glass-deep);
+  border: 1px solid var(--graticule);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  margin-bottom: var(--space-4);
+  font-size: var(--text-xs);
+}
+
+.telemetry-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-indicator-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-indicator-dot.running {
+  background: var(--phosphor);
+  box-shadow: 0 0 8px rgba(13, 148, 136, 0.8);
+  animation: pulse-dot 1.2s infinite;
+}
+
+.status-indicator-dot.holding {
+  background: var(--amber);
+  box-shadow: 0 0 8px rgba(217, 119, 6, 0.8);
+  animation: pulse-dot 0.8s infinite;
+}
+
+.status-indicator-dot.paused {
+  background: var(--ink-caption);
+}
+
+@keyframes pulse-dot {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.7; }
+}
+
+.telemetry-state-label {
+  font-weight: 700;
+  color: var(--ink-primary);
+  letter-spacing: 0.05em;
+}
+
+.telemetry-dim {
+  color: var(--ink-caption);
+}
+
+.telemetry-bright {
+  color: var(--ink-primary);
+}
+
+.telemetry-accent {
+  color: var(--phosphor-dim);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .telemetry-speed {
+    display: none;
+  }
 }
 
 .track-line-wrapper {
@@ -226,6 +457,19 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   background: var(--graticule-mid);
   position: relative;
   border-radius: 2px;
+}
+
+.track-rail-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, rgba(13, 148, 136, 0.4), var(--phosphor));
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(13, 148, 136, 0.5);
+  pointer-events: none;
+  z-index: 1;
 }
 
 .track-stations {
@@ -251,6 +495,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   box-shadow: 0 2px 8px rgba(13, 148, 136, 0.3);
   position: relative;
   z-index: 2;
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.station-pin.active {
+  background: var(--phosphor);
+  border-color: #ffffff;
+  box-shadow: 0 0 14px rgba(13, 148, 136, 0.9), 0 0 24px rgba(13, 148, 136, 0.4);
+  transform: scale(1.25);
 }
 
 .station-info {
@@ -468,7 +720,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   flex-direction: column;
   align-items: center;
   pointer-events: none;
-  transition: left 0.1s ease-out;
+  will-change: left;
 }
 
 .section-bot-field {
@@ -480,7 +732,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   height: 36px;
   border-radius: 50%;
   border: 1px dashed var(--phosphor);
-  opacity: 0.5;
+  opacity: 0.6;
   animation: field-expand 1.6s ease-out infinite;
 }
 
@@ -539,48 +791,242 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 </style>
 
 <script>
-  function setupSectionTrackBot() {
+  function setupStandaloneTrackBot() {
     const secBot = document.getElementById('section-mover-bot');
     const secTag = document.getElementById('section-bot-tag');
-    const valSection = document.getElementById('validation');
+    const railGlow = document.getElementById('track-rail-glow');
 
-    if (!secBot || !valSection) return;
+    const toggleBtn = document.getElementById('btn-sim-toggle');
+    const toggleIcon = document.getElementById('sim-toggle-icon');
+    const toggleText = document.getElementById('sim-toggle-text');
+    const resetBtn = document.getElementById('btn-sim-reset');
+    const stepBtns = document.querySelectorAll('.sim-step-btn');
 
-    let ticking = false;
+    const statusDot = document.getElementById('sim-status-dot');
+    const statusLabel = document.getElementById('sim-status-label');
+    const posReadout = document.getElementById('sim-pos-readout');
+    const coilReadout = document.getElementById('sim-coil-readout');
+    const phaseReadout = document.getElementById('sim-phase-readout');
+    const velReadout = document.getElementById('sim-vel-readout');
 
-    function onScroll() {
-      const rect = valSection.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
+    const pinA = document.getElementById('station-pin-a');
+    const pinB = document.getElementById('station-pin-b');
+    const pinC = document.getElementById('station-pin-c');
 
-      // Calculate progress while validation section is in viewport
-      const start = windowHeight;
-      const end = -rect.height;
-      const current = rect.top;
+    if (!secBot) return;
 
-      const progress = Math.min(Math.max((start - current) / (start - end), 0), 1);
-      const percentage = progress * 100;
+    // Simulation state (Runs independently - zero page-scroll dependency)
+    let isRunning = true;
+    let currentPos = 0.0; // in metres (0.00 to 3.00)
+    let currentVel = 0.0; // m/s
+    let activeMode = 'cycle'; // 'cycle' | 'step'
+    let stepTarget = 0.0;
+    let phase = 'ab'; // 'ab' | 'hold_b' | 'bc' | 'hold_c' | 'ca' | 'hold_a'
+    let dwellTimer = 0;
+    let lastTime = performance.now();
+    let animFrameId = null;
 
-      secBot.style.left = `${percentage}%`;
-      if (secTag) {
-        secTag.textContent = `${(progress * 3.0).toFixed(2)} m`;
-      }
+    const SPEED_FORWARD = 0.75; // 0.75 m/s (~2.0s per 1.5m segment)
+    const SPEED_REVERSE = 0.95; // 0.95 m/s (fast reversal C -> A)
+    const DWELL_TIME = 1400; // 1.4s dwell at stations
 
-      ticking = false;
+    function updateStationHighlights(pos) {
+      if (pinA) pinA.classList.toggle('active', pos <= 0.12);
+      if (pinB) pinB.classList.toggle('active', pos >= 1.38 && pos <= 1.62);
+      if (pinC) pinC.classList.toggle('active', pos >= 2.88);
     }
 
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        window.requestAnimationFrame(onScroll);
-        ticking = true;
+    function renderState(pos, vel, phaseText, stateText, stateType) {
+      const pct = Math.min(Math.max((pos / 3.0) * 100, 0), 100);
+      secBot.style.left = `${pct}%`;
+      if (railGlow) {
+        railGlow.style.width = `${pct}%`;
       }
-    }, { passive: true });
 
-    onScroll();
+      const coilNum = Math.min(30, Math.max(1, Math.round((pos / 3.0) * 29) + 1));
+      const coilStr = `COIL #${coilNum < 10 ? '0' + coilNum : coilNum}`;
+      const posStr = `${pos.toFixed(2)} m`;
+      const velStr = `${Math.abs(vel).toFixed(2)} m/s`;
+
+      if (secTag) secTag.textContent = posStr;
+      if (posReadout) posReadout.textContent = posStr;
+      if (coilReadout) coilReadout.textContent = coilStr;
+      if (velReadout) velReadout.textContent = velStr;
+      if (phaseReadout) phaseReadout.textContent = phaseText;
+
+      if (statusLabel) statusLabel.textContent = stateText;
+      if (statusDot) {
+        statusDot.className = 'status-indicator-dot ' + (stateType || 'running');
+      }
+
+      updateStationHighlights(pos);
+    }
+
+    function tick(now) {
+      const dt = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+
+      if (isRunning) {
+        if (activeMode === 'cycle') {
+          if (phase === 'ab') {
+            // Traversal Point A -> Point B (0.0 to 1.5m)
+            currentVel = SPEED_FORWARD;
+            currentPos += currentVel * dt;
+            if (currentPos >= 1.5) {
+              currentPos = 1.5;
+              currentVel = 0;
+              phase = 'hold_b';
+              dwellTimer = DWELL_TIME;
+            }
+            renderState(currentPos, currentVel, 'TC-AMF-001: Traversal A → B', 'ACCEL / TRAVEL', 'running');
+          } else if (phase === 'hold_b') {
+            currentVel = 0;
+            dwellTimer -= dt * 1000;
+            if (dwellTimer <= 0) {
+              phase = 'bc';
+            }
+            renderState(currentPos, 0, 'TC-AMF-001: Mid Station Hold (1.50 m)', 'STATION HOLD', 'holding');
+          } else if (phase === 'bc') {
+            // Traversal Point B -> Point C (1.5 to 3.0m)
+            currentVel = SPEED_FORWARD;
+            currentPos += currentVel * dt;
+            if (currentPos >= 3.0) {
+              currentPos = 3.0;
+              currentVel = 0;
+              phase = 'hold_c';
+              dwellTimer = DWELL_TIME;
+            }
+            renderState(currentPos, currentVel, 'TC-AMF-002: Traversal B → C', 'ACCEL / TRAVEL', 'running');
+          } else if (phase === 'hold_c') {
+            currentVel = 0;
+            dwellTimer -= dt * 1000;
+            if (dwellTimer <= 0) {
+              phase = 'ca';
+            }
+            renderState(currentPos, 0, 'TC-AMF-002: End Terminal Hold (3.00 m)', 'TERMINAL HOLD', 'holding');
+          } else if (phase === 'ca') {
+            // Full Reversal C -> A (3.0 to 0.0m)
+            currentVel = -SPEED_REVERSE;
+            currentPos += currentVel * dt;
+            if (currentPos <= 0.0) {
+              currentPos = 0.0;
+              currentVel = 0;
+              phase = 'hold_a';
+              dwellTimer = 1000;
+            }
+            renderState(currentPos, currentVel, 'TC-AMF-003: Full Reversal C → A', 'REVERSE COMMUTATION', 'running');
+          } else if (phase === 'hold_a') {
+            currentVel = 0;
+            dwellTimer -= dt * 1000;
+            if (dwellTimer <= 0) {
+              phase = 'ab';
+            }
+            renderState(currentPos, 0, 'TC-AMF-004: Home Reset (0.00 m)', 'CYCLE COMPLETED', 'holding');
+          }
+        } else if (activeMode === 'step') {
+          // Direct step target movement
+          const diff = stepTarget - currentPos;
+          const dir = Math.sign(diff);
+          const dist = Math.abs(diff);
+
+          if (dist < 0.03) {
+            currentPos = stepTarget;
+            currentVel = 0;
+            isRunning = false;
+            setButtonPausedState();
+            renderState(currentPos, 0, `Target Reached (${currentPos.toFixed(2)} m)`, 'HOLDING AT STATION', 'holding');
+          } else {
+            const speed = dir > 0 ? SPEED_FORWARD : SPEED_REVERSE;
+            currentVel = dir * speed;
+            currentPos += currentVel * dt;
+            if ((dir > 0 && currentPos >= stepTarget) || (dir < 0 && currentPos <= stepTarget)) {
+              currentPos = stepTarget;
+              currentVel = 0;
+              isRunning = false;
+              setButtonPausedState();
+              renderState(currentPos, 0, `Target Reached (${currentPos.toFixed(2)} m)`, 'HOLDING AT STATION', 'holding');
+            } else {
+              renderState(currentPos, currentVel, `Target Travel to ${stepTarget.toFixed(2)} m`, 'COMMUTATING', 'running');
+            }
+          }
+        }
+      }
+
+      animFrameId = requestAnimationFrame(tick);
+    }
+
+    function setButtonRunningState() {
+      if (toggleIcon) toggleIcon.textContent = '❚❚';
+      if (toggleText) toggleText.textContent = 'Pause';
+      if (toggleBtn) toggleBtn.classList.remove('paused');
+    }
+
+    function setButtonPausedState() {
+      if (toggleIcon) toggleIcon.textContent = '▶';
+      if (toggleText) toggleText.textContent = 'Run Traversal';
+      if (toggleBtn) toggleBtn.classList.add('paused');
+    }
+
+    // Toggle Play / Pause
+    toggleBtn?.addEventListener('click', () => {
+      isRunning = !isRunning;
+      lastTime = performance.now();
+      if (isRunning) {
+        setButtonRunningState();
+        if (activeMode === 'step' && Math.abs(currentPos - stepTarget) < 0.03) {
+          activeMode = 'cycle';
+        }
+      } else {
+        setButtonPausedState();
+        renderState(currentPos, 0, phaseReadout ? phaseReadout.textContent : 'Simulation Paused', 'PAUSED', 'paused');
+      }
+    });
+
+    // Reset button
+    resetBtn?.addEventListener('click', () => {
+      currentPos = 0.0;
+      currentVel = 0.0;
+      phase = 'ab';
+      activeMode = 'cycle';
+      isRunning = true;
+      lastTime = performance.now();
+      setButtonRunningState();
+      renderState(0.0, 0, 'TC-AMF-001: Traversal A → B', 'READY / RESTART', 'running');
+    });
+
+    // Preset test case step buttons
+    stepBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const step = btn.getAttribute('data-step');
+        activeMode = 'step';
+        isRunning = true;
+        setButtonRunningState();
+        lastTime = performance.now();
+
+        if (step === 'ab') {
+          if (currentPos >= 1.45) currentPos = 0.0;
+          stepTarget = 1.5;
+          phase = 'ab';
+        } else if (step === 'bc') {
+          if (currentPos < 1.4) currentPos = 1.5;
+          stepTarget = 3.0;
+          phase = 'bc';
+        } else if (step === 'ca') {
+          if (currentPos < 2.9) currentPos = 3.0;
+          stepTarget = 0.0;
+          phase = 'ca';
+        }
+      });
+    });
+
+    // Initial state setup and start loop
+    renderState(0.0, 0, 'TC-AMF-001: Traversal A → B', 'ACCEL / TRAVEL', 'running');
+    animFrameId = requestAnimationFrame(tick);
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', setupSectionTrackBot);
+    document.addEventListener('DOMContentLoaded', setupStandaloneTrackBot);
   } else {
-    setupSectionTrackBot();
+    setupStandaloneTrackBot();
   }
 </script>
