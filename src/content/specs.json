@@ -1,120 +1,133 @@
 {
-  "conceptScores": [
+  "bobbinOptions": [
     {
-      "architecture": "PM mover + EM stator track",
-      "score": 73,
+      "name": "30 × 30 × 20 mm · 200 turns · Iron Core",
+      "shortName": "30 mm, 200t, core (Final)",
+      "minPush_N": 11.2,
+      "avgPush_N": 16.3,
+      "maxPush_N": 21.7,
+      "pitch_mm": 32,
+      "coilsPerSqM": 961,
+      "powerPerCoil_W": 3.7,
+      "platformPower_W": 118,
       "winner": true,
-      "description": "Passive permanent-magnet carriage on caster wheels; track electromagnets provide lift assistance and bidirectional propulsion. Moderate control complexity, excellent scalability."
+      "description": "Smallest bobbin that holds 200 turns of 0.8 mm wire and matches the 30 mm ferrite magnet blocks. Highest average (16.3 N) and highest weakest push (11.2 N)."
     },
     {
-      "architecture": "PM both sides",
-      "score": 60,
+      "name": "20 × 20 × 20 mm · 110 turns · Iron Core",
+      "shortName": "20 mm, 110t, core",
+      "minPush_N": 11.1,
+      "avgPush_N": 14.0,
+      "maxPush_N": 17.5,
+      "pitch_mm": 22,
+      "coilsPerSqM": 2025,
+      "powerPerCoil_W": 1.6,
+      "platformPower_W": 96,
       "winner": false,
-      "description": "Permanent magnets on both mover and track. Simple mechanically, but no active motion control is inherent — cannot provide bidirectional drive by itself."
+      "description": "Pushes almost as well (14.0 N avg, 11.1 N min), but requires 2,025 coils for a 1 m × 1 m plane — more than twice as many coils and drivers."
     },
     {
-      "architecture": "EM mover + PM track",
-      "score": 56,
+      "name": "30 × 30 × 20 mm · 150 turns · Iron Core",
+      "shortName": "30 mm, 150t, core",
+      "minPush_N": 8.4,
+      "avgPush_N": 11.9,
+      "maxPush_N": 16.5,
+      "pitch_mm": 32,
+      "coilsPerSqM": 961,
+      "powerPerCoil_W": 2.6,
+      "platformPower_W": null,
       "winner": false,
-      "description": "Electromagnets on the moving carriage, permanent-magnet track. Power must travel with the carriage over the full 3 m, increasing wiring and thermal complexity."
+      "description": "Winding reaches 11.8 mm outer radius (fits easily), but achieves 11.9 N average push — lower force margin than the full 200-turn winding."
     },
     {
-      "architecture": "EM both sides",
-      "score": 52,
+      "name": "50 × 50 × 20 mm · 350 turns · Iron Core",
+      "shortName": "50 mm, 350t, core",
+      "minPush_N": 2.3,
+      "avgPush_N": 11.2,
+      "maxPush_N": 19.1,
+      "pitch_mm": 52,
+      "coilsPerSqM": 361,
+      "powerPerCoil_W": 8.7,
+      "platformPower_W": 175,
       "winner": false,
-      "description": "Electromagnets on both mover and track. Highest controllability but multiple interacting circuits require coordinated control and the most power and guarding hardware."
+      "description": "Too coarse for 30 mm magnets: push drops to 2.3 N between coils, falling below the 3.3 N rolling resistance threshold, with 175 W platform draw."
+    },
+    {
+      "name": "30 × 30 × 20 mm · 100 turns · Iron Core",
+      "shortName": "30 mm, 100t, core",
+      "minPush_N": 5.3,
+      "avgPush_N": 7.8,
+      "maxPush_N": 11.5,
+      "pitch_mm": 32,
+      "coilsPerSqM": 961,
+      "powerPerCoil_W": 1.6,
+      "platformPower_W": null,
+      "winner": false,
+      "description": "Winding reaches 9.5 mm outer radius. Averages 7.8 N (weakest ~7.7 N / ~5.3 N), leaving insufficient margin against ramps or higher friction."
+    },
+    {
+      "name": "30 × 30 × 20 mm · 200 turns · No Core",
+      "shortName": "30 mm, 200t, no core",
+      "minPush_N": 4.0,
+      "avgPush_N": 5.1,
+      "maxPush_N": 6.2,
+      "pitch_mm": 32,
+      "coilsPerSqM": 961,
+      "powerPerCoil_W": 3.7,
+      "platformPower_W": 136,
+      "winner": false,
+      "description": "Air-core baseline averages 5.1 N at 3 A for 136 W platform power. Adding the 10 mm soft-iron core roughly triples average push to 16.3 N."
     }
   ],
-  "conceptCriteria": [
-    { "criterion": "Controllability", "winner": 3, "em_carriage_track": 2, "em_both": 1, "pm_both": 3 },
-    { "criterion": "Current draw", "winner": 2, "em_carriage_track": 2, "em_both": 2, "pm_both": 3 },
-    { "criterion": "Heat generation", "winner": 2, "em_carriage_track": 1, "em_both": 1, "pm_both": 3 },
-    { "criterion": "Safety", "winner": 3, "em_carriage_track": 2, "em_both": 2, "pm_both": 2 },
-    { "criterion": "Scalability", "winner": 3, "em_carriage_track": 2, "em_both": 2, "pm_both": 3 },
-    { "criterion": "Payload suitability", "winner": 3, "em_carriage_track": 2, "em_both": 3, "pm_both": 2 },
-    { "criterion": "Back-and-forth operation", "winner": 3, "em_carriage_track": 3, "em_both": 3, "pm_both": 1 },
-    { "criterion": "Thrust generation", "winner": 3, "em_carriage_track": 2, "em_both": 3, "pm_both": 1 },
-    { "criterion": "Control complexity", "winner": 2, "em_carriage_track": 2, "em_both": 1, "pm_both": 3 }
+  "turnsRadius": [
+    { "turns": 100, "radius_mm": 9.5, "avgPush_N": 7.8, "fits": true },
+    { "turns": 150, "radius_mm": 11.8, "avgPush_N": 11.9, "fits": true },
+    { "turns": 200, "radius_mm": 14.0, "avgPush_N": 16.3, "fits": true, "selected": true },
+    { "turns": 250, "radius_mm": 16.3, "avgPush_N": null, "fits": false },
+    { "turns": 300, "radius_mm": 18.5, "avgPush_N": null, "fits": false }
   ],
-  "coreComparison": [
-    {
-      "core": "C-Core",
-      "score": 4.23,
-      "winner": true,
-      "strengths": ["Lowest flux leakage", "Highest thrust per watt", "Precise air-gap control"],
-      "weaknesses": ["Harder to source", "Demanding assembly (mating halves)"],
-      "prototypeChoice": false
-    },
-    {
-      "core": "E-Core",
-      "score": 4.13,
-      "winner": false,
-      "strengths": ["Easiest to manufacture", "Widely available", "Simple winding"],
-      "weaknesses": ["More flux leakage than C-core"],
-      "prototypeChoice": true,
-      "prototypeNote": "Prototype uses E-30 E-cores (30 × 15 × 6.7 mm)"
-    },
-    {
-      "core": "U-Core",
-      "score": 3.95,
-      "winner": false,
-      "strengths": ["Simple two-leg arrangement", "Open coil for cooling"],
-      "weaknesses": ["Same flux leakage as E-core without matching its availability advantage"],
-      "prototypeChoice": false
-    }
+  "currentSweep": [
+    { "current_A": 1, "avgPush_N": 5.5, "minPush_N": 3.7, "maxPush_N": 7.5, "power_W": 13, "chosen": false },
+    { "current_A": 2, "avgPush_N": 10.9, "minPush_N": 7.4, "maxPush_N": 14.7, "power_W": 52, "chosen": false },
+    { "current_A": 3, "avgPush_N": 16.3, "minPush_N": 11.2, "maxPush_N": 21.7, "power_W": 118, "chosen": true },
+    { "current_A": 4, "avgPush_N": 21.7, "minPush_N": 14.9, "maxPush_N": 28.9, "power_W": 209, "chosen": false },
+    { "current_A": 5, "avgPush_N": 27.1, "minPush_N": 18.6, "maxPush_N": 36.1, "power_W": 327, "chosen": false },
+    { "current_A": 6, "avgPush_N": 32.5, "minPush_N": 22.3, "maxPush_N": 43.3, "power_W": 471, "chosen": false }
   ],
-  "forceModel": {
-    "equation": "F = (N·I)² · μ₀ · A_pole / (2 · gap²)",
-    "safetyFactor": 1.5,
-    "notes": "Pull force model: electromagnet pulling an onboard permanent magnet across an air gap. Safety factor of 1.5 covers friction and acceleration margin."
-  },
-  "voltageComparison": [
-    { "weight_kg": 2, "voltage_V": 12, "required_N": 29.43, "produced_N": 29.42, "status": "LOW",  "ok": false },
-    { "weight_kg": 2, "voltage_V": 24, "required_N": 29.43, "produced_N": 29.59, "status": "OK",   "ok": true  },
-    { "weight_kg": 2, "voltage_V": 36, "required_N": 29.43, "produced_N": 29.26, "status": "LOW",  "ok": false },
-    { "weight_kg": 3, "voltage_V": 12, "required_N": 44.15, "produced_N": 44.02, "status": "LOW",  "ok": false },
-    { "weight_kg": 3, "voltage_V": 24, "required_N": 44.15, "produced_N": 44.30, "status": "OK",   "ok": true  },
-    { "weight_kg": 3, "voltage_V": 36, "required_N": 44.15, "produced_N": 43.96, "status": "LOW",  "ok": false }
+  "designAssumptions": [
+    { "item": "Bobbin", "value": "30 × 30 × 20 mm, 2 mm flanges, 10 mm bore" },
+    { "item": "Winding", "value": "200 turns of 0.8 mm enamelled copper (~12 m, 0.41 Ω @ 20 °C, 0.4 mH)" },
+    { "item": "Core", "value": "Soft iron, 10 mm diameter × 20 mm" },
+    { "item": "Drive Current", "value": "±3 A per active coil (3.7 W / coil)" },
+    { "item": "Coil Grid", "value": "32 mm pitch (2 mm gap); 31 × 31 = 961 coils for 1 m × 1 m (7 × 7 modelled)" },
+    { "item": "Steel Plate", "value": "0.5 mm mild steel backplate under the coils" },
+    { "item": "Bot Magnets", "value": "12 ferrite blocks 30 × 30 × 10 mm (Br 0.39 T) + 4 spacers, 4 × 4 2D Halbach array" },
+    { "item": "Air Gap", "value": "5 mm from magnet underside to coil top" },
+    { "item": "Moved Mass", "value": "2 kg payload + ~1 kg bot = 3 kg (29.4 N weight)" },
+    { "item": "Rolling Friction", "value": "μ = 0.05 (plastic ball casters), applied to weight + 8–36 N magnetic down-pull" }
   ],
-  "designTarget_kg": 2,
-  "validationPayload_kg": 1.0,
   "electronics": [
-    { "component": "STM32 Black Pill", "role": "Main controller — reads sensors, drives coil switching sequence" },
-    { "component": "Dual H-Bridge Drivers (×3)", "role": "Controls current direction through coils; 24 V rated, ≥2 A continuous per channel" },
-    { "component": "Hall-Effect Sensors (×3–6)", "role": "Position sensing — detects mover location for commutation" },
-    { "component": "Current Sensors (×3–6)", "role": "Coil current measurement; overcurrent detection" },
-    { "component": "NTC Thermistors (×3)", "role": "Coil temperature monitoring; over-temperature protection" },
-    { "component": "24 V → 5 V Buck Converter", "role": "Power for STM32 and 5 V electronics" },
-    { "component": "50 A Fuse", "role": "Circuit protection against excessive current or short circuits" },
-    { "component": "Main ON/OFF Switch", "role": "Safe system power disconnect" },
-    { "component": "DC Distribution Terminal Block", "role": "Safe 24 V distribution to coil drivers" },
-    { "component": "Capacitor Bank", "role": "Inrush current buffering on bus start-up" },
-    { "component": "Emergency Stop", "role": "Hardware E-stop interrupt" }
+    { "component": "STM32 Controller", "role": "Executes 2D field-gain switching rule (±3 A sign selection per helpful coil)" },
+    { "component": "Bidirectional H-Bridge Drivers", "role": "Drives ±3 A at 3.7 W per active coil across the 32 mm pitch matrix" },
+    { "component": "Selective Switching Logic", "role": "Activates only coils with ≥25% best gain (8–20 coils, ~70 W vs 118 W full)" },
+    { "component": "Current Sense & Regulation", "role": "Maintains 3.0 A coil current; handles ~1 ms inductive rise time (0.4 mH)" },
+    { "component": "Position Sensing Array", "role": "Tracks 4 × 4 Halbach bot XY coordinates across 32 mm coil pitches" },
+    { "component": "0.5 mm Steel Backplate", "role": "Provides magnetic return path beneath coils (saturates near cores > ~2 A)" }
   ],
   "firmware": [
-    "PID closed-loop current regulation",
-    "PWM driver interface",
-    "Hall-sensor position decoding",
-    "Sequential zone-switching commutation",
-    "Direction-aware bidirectional motion",
-    "Acceleration/deceleration profiling",
-    "Hardware E-stop interrupt",
-    "Over-temperature and limit-switch handling",
-    "Watchdog timer",
-    "UART/CAN telemetry and logging"
+    "Sign-switched ±3 A coil commutation rule",
+    "Gain-threshold selective switching (≥25% best gain, ~70 W mode)",
+    "Omnidirectional X, Y, and 45° diagonal motion vectors",
+    "Closed-loop current regulation (3 A nominal, 0.4 mH L / 0.41 Ω R)",
+    "Position tracking across 32 mm coil pitch",
+    "Thermal duty & over-current protection"
   ],
   "mechanical": [
-    "Modular aluminium-extrusion track (3 m total)",
-    "3D-printed coil bobbins",
-    "Carrier chassis with caster wheels",
-    "Lift target plate (mild steel)",
-    "2–3 mm air-gap tolerance",
-    "Bump-stops and limit switches at both ends"
-  ],
-  "budget": {
-    "total_INR": 5750,
-    "existing_inventory_INR": 2550,
-    "new_purchase_INR": 3200,
-    "line_items": 14
-  }
+    "1 m × 1 m planar grid: 31 × 31 coils (961 total) @ 32 mm pitch",
+    "30 × 30 × 20 mm bobbins with 2 mm flanges and 10 mm bore",
+    "10 mm × 20 mm soft-iron cores + 0.5 mm steel backplate",
+    "4 × 4 2D Halbach array: 12 ferrite blocks (30×30×10 mm, Br 0.39 T) + 4 spacers",
+    "Plastic ball casters (μ = 0.05) maintaining 5 mm magnet-to-coil air gap",
+    "3 kg total bot + payload capacity (1.9–3.3 N rolling resistance)"
+  ]
 }

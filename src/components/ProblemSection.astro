@@ -5,77 +5,81 @@
   <div class="container">
     <div class="problem-grid">
       <div class="problem-text reveal">
-        <span class="section-label">01 // Problem & Context</span>
-        <h2 id="problem-title" class="section-heading">Contactless Linear Motion for Material Handling</h2>
+        <span class="section-label">01 // Problem & Concept</span>
+        <h2 id="problem-title" class="section-heading">Omnidirectional 2D Planar Electromagnetic Transport</h2>
         
         <p class="lead-text">
-          Conventional mechanical linear conveyors rely heavily on continuous friction, lead screws, belts, and mechanical guides. Over extended duty cycles, these mechanisms suffer from wear, particle generation, lubrication breakdown, and mechanical backlash.
+          Fixed linear conveyors lock material handling to rigid 1D paths, belts, and mechanical guides. To achieve flexible, multi-directional routing without onboard power or drive motors on the carrier, we designed a <strong>2D planar electromagnetic matrix</strong> that propels a passive permanent-magnet bot in any direction from rest.
         </p>
         
         <p>
-          Our project investigates a <strong>3-metre modular electromagnetic linear transport track</strong> with an active lift-assist subsystem. By utilizing controlled electromagnetic pull to assist normal force on caster wheels while sequentially pulsing drive coils, the carrier achieves smooth, bidirectional transit with reduced rolling resistance and minimal mechanical wear.
+          A <strong>1 m × 1 m</strong> platform holds <strong>961 coils (31 × 31 grid at 32 mm pitch)</strong> with <strong>30 × 30 × 20 mm</strong> bobbins, 200 turns of 0.8 mm copper wire, and 10 mm soft-iron cores over a 0.5 mm steel plate. Driven at <strong>±3 A</strong> per helpful coil, it pushes a <strong>3 kg bot</strong> (2 kg payload + 1 kg bot) carrying a <strong>4 × 4 2D Halbach ferrite array</strong> across a <strong>5 mm air gap</strong> with at least <strong>11.2 N</strong> in every direction — more than 3× the <strong>1.9–3.3 N</strong> rolling resistance.
         </p>
 
         <div class="problem-features">
           <div class="feature-item">
             <span class="feature-num mono">01</span>
             <div>
-              <h3 class="feature-title">Active Lift Assistance</h3>
-              <p class="feature-desc">Targeted 2.0 kg electromagnetic lift force counters payload weight, directly diminishing normal force and friction without loss of tracking stability.</p>
+              <h3 class="feature-title">4 × 4 Two-Dimensional Halbach Bot</h3>
+              <p class="feature-desc">12 ferrite blocks (30 × 30 × 10 mm, B<sub>r</sub> = 0.39 T) and 4 spacers arranged strong-side-down, riding on plastic ball casters (μ = 0.05) across a 5 mm magnet-to-coil air gap.</p>
             </div>
           </div>
           <div class="feature-item">
             <span class="feature-num mono">02</span>
             <div>
-              <h3 class="feature-title">Sequential Zone Commutation</h3>
-              <p class="feature-desc">Discrete 30-coil stator array energized via Hall-effect position feedback, applying localized propulsion pulses only when the carrier is in proximity.</p>
+              <h3 class="feature-title">Sign-Switched ±3 A Commutation</h3>
+              <p class="feature-desc">Every coil under the 7 × 7 modelled footprint that helps the push receives ±3 A with the sign that pushes forward — delivering 11.2–21.7 N along X/Y and 11.4–20.7 N on the 45° diagonal.</p>
             </div>
           </div>
           <div class="feature-item">
             <span class="feature-num mono">03</span>
             <div>
-              <h3 class="feature-title">Modular 3-Metre Architecture</h3>
-              <p class="feature-desc">Aluminium extrusion stator structure segmented into repeatable modules, designed for scalable track lengths and straightforward alignment shimming.</p>
+              <h3 class="feature-title">10 mm Soft-Iron Core Gain</h3>
+              <p class="feature-desc">Adding a 10 mm diameter × 20 mm soft-iron core concentrates flux across the 5 mm gap and roughly triples average push (16.3 N vs 5.1 N air-core) at lower platform power (118 W vs 136 W).</p>
             </div>
           </div>
         </div>
       </div>
 
       <div class="problem-specs panel panel--phosphor reveal">
-        <h3 class="specs-title mono">// Core Operating Principles</h3>
+        <h3 class="specs-title mono">// Field Model Design & Assumptions</h3>
         
         <div class="spec-row">
-          <span class="spec-key mono">Operating Voltage</span>
-          <span class="spec-val mono">24 V DC</span>
+          <span class="spec-key mono">1 m × 1 m Grid</span>
+          <span class="spec-val mono">961 Coils (31 × 31 @ 32 mm)</span>
         </div>
         <div class="spec-row">
-          <span class="spec-key mono">Track Length</span>
-          <span class="spec-val mono">3.0 Metres (30 Coils)</span>
+          <span class="spec-key mono">Final Bobbin</span>
+          <span class="spec-val mono">30 × 30 × 20 mm (2 mm flange)</span>
         </div>
         <div class="spec-row">
-          <span class="spec-key mono">Lift Design Target</span>
-          <span class="spec-val mono">2.0 kg (29.43 N)</span>
+          <span class="spec-key mono">Winding</span>
+          <span class="spec-val mono">200 t · 0.8 mm Cu (0.41 Ω)</span>
         </div>
         <div class="spec-row">
-          <span class="spec-key mono">Validation Payload</span>
-          <span class="spec-val mono">1.0 kg (V&V Spec)</span>
+          <span class="spec-key mono">Soft-Iron Core</span>
+          <span class="spec-val mono">10 mm Ø × 20 mm + 0.5 mm plate</span>
         </div>
         <div class="spec-row">
-          <span class="spec-key mono">Nominal Air Gap</span>
-          <span class="spec-val mono">2.0 – 3.0 mm</span>
+          <span class="spec-key mono">Drive Current</span>
+          <span class="spec-val mono">±3 A / coil (3.7 W · 0.4 mH)</span>
         </div>
         <div class="spec-row">
-          <span class="spec-key mono">Motion Control</span>
-          <span class="spec-val mono">Bidirectional Closed-Loop</span>
+          <span class="spec-key mono">Moved Mass</span>
+          <span class="spec-val mono">3 kg (2 kg load + 1 kg bot)</span>
         </div>
         <div class="spec-row">
-          <span class="spec-key mono">Controller</span>
-          <span class="spec-val mono">STM32 ARM Cortex-M</span>
+          <span class="spec-key mono">Air Gap & Friction</span>
+          <span class="spec-val mono">5 mm gap · μ = 0.05 casters</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key mono">Push vs Resistance</span>
+          <span class="spec-val mono">11.2 N min (16.3 avg) vs 3.3 N</span>
         </div>
 
         <div class="specs-footer">
-          <span class="badge badge--ok">Design Phase Verified</span>
-          <span class="badge badge--pending">Hardware V&V Pending</span>
+          <span class="badge badge--ok">Field Model Complete</span>
+          <span class="badge badge--pending">3 × 3 Tile Bench Test Next</span>
         </div>
       </div>
     </div>

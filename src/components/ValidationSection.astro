@@ -6,20 +6,20 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 <section class="section validation-section graticule-bg" id="validation" aria-labelledby="validation-title">
   <div class="container">
     <div class="reveal">
-      <span class="section-label">05 // Verification & Validation</span>
-      <h2 id="validation-title" class="section-heading">Validation Plan & Performance Targets</h2>
+      <span class="section-label">05 // Verification, Limits &amp; Bench Plan</span>
+      <h2 id="validation-title" class="section-heading">Validation Plan &amp; Field Model Limits</h2>
       <p class="section-desc">
-        All hardware test procedures are formalized with quantitative thresholds across four test cases. 
-        <strong class="target-note">Status: Tests are currently planned and pending final hardware commissioning. Numbers shown are strict engineering targets, not achieved results.</strong>
+        All force targets come from the 2D field model at ±3 A across a 7 × 7 coil footprint. 
+        <strong class="target-note">Next Bench Milestone: Measure the push of one 4 × 4 Halbach bot over a 3 × 3 coil tile on the bench and compare against ±25% field-model tolerances.</strong>
       </p>
     </div>
 
-    <!-- 3-Metre Track Schematic with Points A, B, C and Autonomous Simulation Runner -->
+    <!-- 1-Metre Planar Axis Schematic with Origin, Mid-Plane, Edge -->
     <div class="panel track-graphic-panel reveal">
       <div class="track-panel-header">
         <div>
-          <h3 class="panel-heading mono">// 3-Metre Linear Track Test Reference</h3>
-          <p class="track-panel-sub mono">Hardware Test Traversal Simulation · Autonomous Coil Commutation</p>
+          <h3 class="panel-heading mono">// 1-Metre Planar Axis Test Reference (31 Coils @ 32 mm Pitch)</h3>
+          <p class="track-panel-sub mono">Autonomous ±3 A Coil Commutation Simulation · 4 × 4 Halbach Bot (3 kg Total)</p>
         </div>
 
         <!-- Standalone Simulation Controls -->
@@ -29,16 +29,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               <span class="sim-icon" id="sim-toggle-icon">❚❚</span>
               <span id="sim-toggle-text">Pause</span>
             </button>
-            <button type="button" class="sim-btn sim-btn--ghost" id="btn-sim-reset" title="Reset to Point A (0.0 m)">
+            <button type="button" class="sim-btn sim-btn--ghost" id="btn-sim-reset" title="Reset to Origin (0.00 m)">
               <span class="sim-icon">↺</span>
               <span>Reset</span>
             </button>
           </div>
 
           <div class="sim-presets" role="group" aria-label="Individual test case runs">
-            <button type="button" class="sim-step-btn" data-step="ab" title="Run TC-AMF-001: Traversal A → B (1.5 m)">TC-01 (A→B)</button>
-            <button type="button" class="sim-step-btn" data-step="bc" title="Run TC-AMF-002: Traversal B → C (3.0 m)">TC-02 (B→C)</button>
-            <button type="button" class="sim-step-btn" data-step="ca" title="Run TC-AMF-003: Full Reversal C → A (Return)">TC-03 (C→A)</button>
+            <button type="button" class="sim-step-btn" data-step="ab" title="Run 0.00 m → 0.50 m traversal">X0→MID</button>
+            <button type="button" class="sim-step-btn" data-step="bc" title="Run 0.50 m → 1.00 m traversal">MID→X31</button>
+            <button type="button" class="sim-step-btn" data-step="ca" title="Run Full Reversal 1.00 m → 0.00 m">REV X31→X0</button>
           </div>
         </div>
       </div>
@@ -59,11 +59,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </div>
         <div class="telemetry-chip telemetry-phase">
           <span class="telemetry-dim">TEST:</span>
-          <span class="telemetry-accent" id="sim-phase-readout">TC-AMF-001 (A → B)</span>
+          <span class="telemetry-accent" id="sim-phase-readout">TC-PMT-002 (X0 → MID)</span>
         </div>
         <div class="telemetry-chip telemetry-speed">
-          <span class="telemetry-dim">VEL:</span>
-          <strong class="telemetry-bright" id="sim-vel-readout">0.75 m/s</strong>
+          <span class="telemetry-dim">MIN PUSH:</span>
+          <strong class="telemetry-bright" id="sim-vel-readout">11.2 N</strong>
         </div>
       </div>
 
@@ -85,33 +85,33 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             </div>
 
             <div class="track-stations">
-              <!-- Point A -->
+              <!-- Point A / X0 -->
               <div class="station-mark station-a" id="station-mark-a">
                 <div class="station-pin active" id="station-pin-a"></div>
                 <div class="station-info">
-                  <span class="station-letter mono">POINT A</span>
-                  <span class="station-coord mono">0.0 m</span>
-                  <span class="station-role">Home / Origin</span>
+                  <span class="station-letter mono">ORIGIN X0</span>
+                  <span class="station-coord mono">0.00 m</span>
+                  <span class="station-role">Coil #01</span>
                 </div>
               </div>
 
-              <!-- Point B -->
+              <!-- Point B / MID -->
               <div class="station-mark station-b" id="station-mark-b">
                 <div class="station-pin" id="station-pin-b"></div>
                 <div class="station-info">
-                  <span class="station-letter mono">POINT B</span>
-                  <span class="station-coord mono">1.5 m</span>
-                  <span class="station-role">Mid Station Hold</span>
+                  <span class="station-letter mono">MID-PLANE</span>
+                  <span class="station-coord mono">0.50 m</span>
+                  <span class="station-role">Coil #16 Hold</span>
                 </div>
               </div>
 
-              <!-- Point C -->
+              <!-- Point C / X31 -->
               <div class="station-mark station-c" id="station-mark-c">
                 <div class="station-pin" id="station-pin-c"></div>
                 <div class="station-info">
-                  <span class="station-letter mono">POINT C</span>
-                  <span class="station-coord mono">3.0 m</span>
-                  <span class="station-role">End Terminal</span>
+                  <span class="station-letter mono">EDGE X31</span>
+                  <span class="station-coord mono">1.00 m</span>
+                  <span class="station-role">Coil #31 Boundary</span>
                 </div>
               </div>
             </div>
@@ -119,8 +119,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </div>
 
         <div class="track-meta mono">
-          <span>Stator Coils: 30 Units Distributed @ 100mm Pitch</span>
-          <span>Payload Specification: 1.0 kg Test Mass</span>
+          <span>Planar Axis: 31 Coils @ 32 mm Pitch (961 Coils / 1 m × 1 m Grid)</span>
+          <span>Moved Mass: 3.0 kg (2.0 kg Payload + 1.0 kg 4×4 Halbach Bot)</span>
         </div>
       </div>
     </div>
@@ -154,6 +154,19 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       ))}
     </div>
 
+    <!-- Model Limits & Next Checks Panel (from PDF Page 5-6) -->
+    <div class="panel reveal" style="margin-top: var(--space-8); border-color: var(--amber-dim);">
+      <h3 class="panel-heading mono" style="color: var(--amber-dim);">// Field Model Limits &amp; Next Bench Checks</h3>
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-4);">
+        {validation.limitsAndChecks.map((item) => (
+          <li style="display: flex; gap: var(--space-3); font-size: var(--text-xs); color: var(--ink-secondary); line-height: 1.55;">
+            <span class="mono" style="color: var(--amber); font-weight: 700;">›</span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
     <!-- Active Hardware Bench Testing Videos (from Video Folder) -->
     <div class="testing-media-wrap reveal">
       <div class="testing-header">
@@ -161,7 +174,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <span class="section-label">// EMPIRICAL BENCH VERIFICATION</span>
           <h3 class="testing-title mono">Subsystem Testing & Experimental Validation Runs</h3>
           <p class="testing-sub mono">
-            Laboratory bring-up testing of individual subsystems prior to 3-metre track integration: optical line sensor tracking array, high-power H-bridge dual-motor drive stages, and multi-channel telemetry dashboard.
+            Laboratory bring-up testing of individual subsystems supporting 3 × 3 coil tile validation: optical sensor tracking array, bidirectional H-bridge motor/coil drive stages, and multi-channel telemetry dashboard.
           </p>
         </div>
       </div>
@@ -817,7 +830,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
     // Simulation state (Runs independently - zero page-scroll dependency)
     let isRunning = true;
-    let currentPos = 0.0; // in metres (0.00 to 3.00)
+    let currentPos = 0.0; // in metres (0.00 to 1.00)
     let currentVel = 0.0; // m/s
     let activeMode = 'cycle'; // 'cycle' | 'step'
     let stepTarget = 0.0;
@@ -826,32 +839,38 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     let lastTime = performance.now();
     let animFrameId = null;
 
-    const SPEED_FORWARD = 0.75; // 0.75 m/s (~2.0s per 1.5m segment)
-    const SPEED_REVERSE = 0.95; // 0.95 m/s (fast reversal C -> A)
+    const TRACK_LEN = 1.0; // 1.00 m (31 coils @ 32 mm pitch)
+    const MID_POS = 0.5;
+    const SPEED_FORWARD = 0.30; // m/s
+    const SPEED_REVERSE = 0.38; // m/s
     const DWELL_TIME = 1400; // 1.4s dwell at stations
 
     function updateStationHighlights(pos) {
-      if (pinA) pinA.classList.toggle('active', pos <= 0.12);
-      if (pinB) pinB.classList.toggle('active', pos >= 1.38 && pos <= 1.62);
-      if (pinC) pinC.classList.toggle('active', pos >= 2.88);
+      if (pinA) pinA.classList.toggle('active', pos <= 0.05);
+      if (pinB) pinB.classList.toggle('active', pos >= 0.45 && pos <= 0.55);
+      if (pinC) pinC.classList.toggle('active', pos >= 0.95);
     }
 
     function renderState(pos, vel, phaseText, stateText, stateType) {
-      const pct = Math.min(Math.max((pos / 3.0) * 100, 0), 100);
+      const pct = Math.min(Math.max((pos / TRACK_LEN) * 100, 0), 100);
       secBot.style.left = `${pct}%`;
       if (railGlow) {
         railGlow.style.width = `${pct}%`;
       }
 
-      const coilNum = Math.min(30, Math.max(1, Math.round((pos / 3.0) * 29) + 1));
+      const coilNum = Math.min(31, Math.max(1, Math.round((pos / TRACK_LEN) * 30) + 1));
       const coilStr = `COIL #${coilNum < 10 ? '0' + coilNum : coilNum}`;
       const posStr = `${pos.toFixed(2)} m`;
-      const velStr = `${Math.abs(vel).toFixed(2)} m/s`;
+      // Oscillate simulated push between 11.2 N and 21.7 N across each 32 mm coil pitch
+      const pitchPhase = ((pos * 1000) % 32) / 32;
+      const simPush = Math.abs(vel) > 0.01
+        ? (16.45 + 5.25 * Math.cos(pitchPhase * Math.PI * 2)).toFixed(1) + ' N'
+        : 'HOLD (0.0 N)';
 
       if (secTag) secTag.textContent = posStr;
       if (posReadout) posReadout.textContent = posStr;
       if (coilReadout) coilReadout.textContent = coilStr;
-      if (velReadout) velReadout.textContent = velStr;
+      if (velReadout) velReadout.textContent = simPush;
       if (phaseReadout) phaseReadout.textContent = phaseText;
 
       if (statusLabel) statusLabel.textContent = stateText;
@@ -869,43 +888,40 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       if (isRunning) {
         if (activeMode === 'cycle') {
           if (phase === 'ab') {
-            // Traversal Point A -> Point B (0.0 to 1.5m)
             currentVel = SPEED_FORWARD;
             currentPos += currentVel * dt;
-            if (currentPos >= 1.5) {
-              currentPos = 1.5;
+            if (currentPos >= MID_POS) {
+              currentPos = MID_POS;
               currentVel = 0;
               phase = 'hold_b';
               dwellTimer = DWELL_TIME;
             }
-            renderState(currentPos, currentVel, 'TC-AMF-001: Traversal A → B', 'ACCEL / TRAVEL', 'running');
+            renderState(currentPos, currentVel, 'TC-PMT-002: X0 → MID (3 A)', 'COMMUTATING', 'running');
           } else if (phase === 'hold_b') {
             currentVel = 0;
             dwellTimer -= dt * 1000;
             if (dwellTimer <= 0) {
               phase = 'bc';
             }
-            renderState(currentPos, 0, 'TC-AMF-001: Mid Station Hold (1.50 m)', 'STATION HOLD', 'holding');
+            renderState(currentPos, 0, 'TC-PMT-002: Mid-Plane Hold (0.50 m)', 'STATION HOLD', 'holding');
           } else if (phase === 'bc') {
-            // Traversal Point B -> Point C (1.5 to 3.0m)
             currentVel = SPEED_FORWARD;
             currentPos += currentVel * dt;
-            if (currentPos >= 3.0) {
-              currentPos = 3.0;
+            if (currentPos >= TRACK_LEN) {
+              currentPos = TRACK_LEN;
               currentVel = 0;
               phase = 'hold_c';
               dwellTimer = DWELL_TIME;
             }
-            renderState(currentPos, currentVel, 'TC-AMF-002: Traversal B → C', 'ACCEL / TRAVEL', 'running');
+            renderState(currentPos, currentVel, 'TC-PMT-002: MID → X31 (3 A)', 'COMMUTATING', 'running');
           } else if (phase === 'hold_c') {
             currentVel = 0;
             dwellTimer -= dt * 1000;
             if (dwellTimer <= 0) {
               phase = 'ca';
             }
-            renderState(currentPos, 0, 'TC-AMF-002: End Terminal Hold (3.00 m)', 'TERMINAL HOLD', 'holding');
+            renderState(currentPos, 0, 'TC-PMT-003: Edge Boundary Hold (1.00 m)', 'EDGE HOLD', 'holding');
           } else if (phase === 'ca') {
-            // Full Reversal C -> A (3.0 to 0.0m)
             currentVel = -SPEED_REVERSE;
             currentPos += currentVel * dt;
             if (currentPos <= 0.0) {
@@ -914,22 +930,21 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               phase = 'hold_a';
               dwellTimer = 1000;
             }
-            renderState(currentPos, currentVel, 'TC-AMF-003: Full Reversal C → A', 'REVERSE COMMUTATION', 'running');
+            renderState(currentPos, currentVel, 'TC-PMT-003: Reversal X31 → X0 (±3 A)', 'REVERSE COMMUTATION', 'running');
           } else if (phase === 'hold_a') {
             currentVel = 0;
             dwellTimer -= dt * 1000;
             if (dwellTimer <= 0) {
               phase = 'ab';
             }
-            renderState(currentPos, 0, 'TC-AMF-004: Home Reset (0.00 m)', 'CYCLE COMPLETED', 'holding');
+            renderState(currentPos, 0, 'TC-PMT-004: Origin Reset (0.00 m)', 'CYCLE COMPLETED', 'holding');
           }
         } else if (activeMode === 'step') {
-          // Direct step target movement
           const diff = stepTarget - currentPos;
           const dir = Math.sign(diff);
           const dist = Math.abs(diff);
 
-          if (dist < 0.03) {
+          if (dist < 0.015) {
             currentPos = stepTarget;
             currentVel = 0;
             isRunning = false;
@@ -973,7 +988,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       lastTime = performance.now();
       if (isRunning) {
         setButtonRunningState();
-        if (activeMode === 'step' && Math.abs(currentPos - stepTarget) < 0.03) {
+        if (activeMode === 'step' && Math.abs(currentPos - stepTarget) < 0.015) {
           activeMode = 'cycle';
         }
       } else {
@@ -991,7 +1006,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       isRunning = true;
       lastTime = performance.now();
       setButtonRunningState();
-      renderState(0.0, 0, 'TC-AMF-001: Traversal A → B', 'READY / RESTART', 'running');
+      renderState(0.0, 0, 'TC-PMT-002: X0 → MID (3 A)', 'READY / RESTART', 'running');
     });
 
     // Preset test case step buttons
@@ -1004,15 +1019,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         lastTime = performance.now();
 
         if (step === 'ab') {
-          if (currentPos >= 1.45) currentPos = 0.0;
-          stepTarget = 1.5;
+          if (currentPos >= 0.48) currentPos = 0.0;
+          stepTarget = MID_POS;
           phase = 'ab';
         } else if (step === 'bc') {
-          if (currentPos < 1.4) currentPos = 1.5;
-          stepTarget = 3.0;
+          if (currentPos < 0.45) currentPos = MID_POS;
+          stepTarget = TRACK_LEN;
           phase = 'bc';
         } else if (step === 'ca') {
-          if (currentPos < 2.9) currentPos = 3.0;
+          if (currentPos < 0.95) currentPos = TRACK_LEN;
           stepTarget = 0.0;
           phase = 'ca';
         }
@@ -1020,7 +1035,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     });
 
     // Initial state setup and start loop
-    renderState(0.0, 0, 'TC-AMF-001: Traversal A → B', 'ACCEL / TRAVEL', 'running');
+    renderState(0.0, 0, 'TC-PMT-002: X0 → MID (3 A)', 'COMMUTATING', 'running');
     animFrameId = requestAnimationFrame(tick);
   }
 

@@ -1,19 +1,19 @@
 {
-  "title": "Electromagnetic Lift-Assisted Transport",
-  "subtitle": "A 3-metre actively controlled linear transport track for material handling",
-  "description": "A five-person student engineering team designing and building an electromagnetic lift-assisted linear transport system — from concept selection through force modelling, electronics design, firmware architecture, and validation planning.",
+  "title": "2D Electromagnetic Planar Transport",
+  "subtitle": "A 1 m × 1 m 961-coil matrix propelling a 3 kg 2D Halbach-array bot across a 5 mm air gap",
+  "description": "A student engineering team designing and validating a 2D planar electromagnetic transport platform — 30 × 30 × 20 mm coils with 200 turns and 10 mm soft-iron cores at 32 mm pitch, delivering at least 11.2 N push in every direction.",
   "year": 2026,
   "heroStats": [
-    { "value": "3 m", "label": "Stator track" },
-    { "value": "30", "label": "Drive coils" },
-    { "value": "24 V", "label": "DC supply" },
-    { "value": "4", "label": "Architectures evaluated" }
+    { "value": "1 × 1 m", "label": "31 × 31 coil grid (961)" },
+    { "value": "11.2 N", "label": "Min push (3.4× margin)" },
+    { "value": "3 A", "label": "Drive current / coil" },
+    { "value": "3 kg", "label": "2 kg payload + 1 kg bot" }
   ],
   "heroVideo": "/media/videos/technical-animation.mp4",
   "heroPoster": "/media/images/technical-animation-poster.jpg",
   "meta": {
-    "title": "Electromagnetic Lift-Assisted Transport — Student Engineering Project",
-    "description": "A 3-metre actively controlled electromagnetic transport track. From concept selection to validation planning — real engineering data, honest statuses.",
+    "title": "2D Electromagnetic Planar Transport — Student Engineering Project",
+    "description": "A 1 m × 1 m planar electromagnetic coil matrix (31 × 31 grid, 32 mm pitch) propelling a 3 kg 4 × 4 Halbach-array bot with 16.3 N average push at 3 A.",
     "ogImage": "/media/images/technical-animation-poster.jpg"
   }
 }

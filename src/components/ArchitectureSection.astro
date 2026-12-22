@@ -5,37 +5,37 @@ import specs from '../content/specs.json';
 <section class="section architecture-section graticule-bg" id="architecture" aria-labelledby="arch-title">
   <div class="container">
     <div class="reveal">
-      <span class="section-label">02 // Decision Engineering</span>
-      <h2 id="arch-title" class="section-heading">Architecture Selection: 4 Concepts Evaluated</h2>
+      <span class="section-label">02 // Bobbin & Matrix Architecture</span>
+      <h2 id="arch-title" class="section-heading">Coil & Pitch Selection: 6 Configurations Evaluated</h2>
       <p class="section-desc">
-        To determine the physical arrangement of magnetic forces, four propulsion-levitation architectures were systematically scored across 27 distinct engineering criteria including controllability, current demand, thermal overhead, cabling burden, and scalability.
+        With the same 4 × 4 ferrite Halbach bot and 3 A coil current, six bobbin geometries and winding configurations were tested in 2 mm steps across the 7 × 7 coil field model. The <strong>30 × 30 × 20 mm bobbin with 200 turns and a 10 mm soft-iron core</strong> achieved both the highest average push (<strong>16.3 N</strong>) and highest weakest point (<strong>11.2 N</strong>).
       </p>
     </div>
 
-    <!-- Cards comparing the 4 concepts -->
+    <!-- Cards comparing the 4 key bobbin architectures -->
     <div class="arch-cards grid-4 reveal">
-      {specs.conceptScores.map((concept) => (
-        <div class={`panel arch-card ${concept.winner ? 'arch-card--winner' : ''}`}>
-          {concept.winner && (
+      {specs.bobbinOptions.filter((_, idx) => idx === 0 || idx === 1 || idx === 3 || idx === 5).map((opt) => (
+        <div class={`panel arch-card ${opt.winner ? 'arch-card--winner' : ''}`}>
+          {opt.winner && (
             <div class="card-badge">
-              <span class="badge badge--ok">Selected Architecture</span>
+              <span class="badge badge--ok">Final Choice</span>
             </div>
           )}
           <div class="card-score-wrap">
-            <span class="score-number mono">{concept.score}</span>
-            <span class="score-label mono">/ 100 PTS</span>
+            <span class="score-number mono">{opt.avgPush_N}</span>
+            <span class="score-label mono">N AVG · MIN {opt.minPush_N} N</span>
           </div>
-          <h3 class="card-arch-name">{concept.architecture}</h3>
-          <p class="card-arch-desc">{concept.description}</p>
+          <h3 class="card-arch-name">{opt.shortName}</h3>
+          <p class="card-arch-desc">{opt.description}</p>
         </div>
       ))}
     </div>
 
-    <!-- Expandable full criteria matrix -->
+    <!-- Expandable full 1m x 1m comparison matrix -->
     <div class="criteria-accordion reveal">
-      <details class="criteria-details">
+      <details class="criteria-details" open>
         <summary class="criteria-summary">
-          <span class="mono">// VIEW DETAILED EVALUATION CRITERIA MATRIX (9 KEY PARAMETERS SHOWN)</span>
+          <span class="mono">// 1 m × 1 m PLATFORM SCALING & ALL 6 TESTED BOBBINS (AT 3 A, 2 MM STEPS)</span>
           <span class="summary-arrow mono">▾</span>
         </summary>
         
@@ -43,53 +43,51 @@ import specs from '../content/specs.json';
           <table class="data-table">
             <thead>
               <tr>
-                <th>Evaluation Parameter</th>
-                <th class="highlight">PM Mover + EM Track (Selected)</th>
-                <th>PM Both Sides</th>
-                <th>EM Mover + PM Track</th>
-                <th>EM Both Sides</th>
+                <th>Bobbin & Winding Configuration</th>
+                <th class="mono">Pitch</th>
+                <th class="mono">Coils / 1×1 m</th>
+                <th class="mono">Power / Coil</th>
+                <th class="mono">Platform Power</th>
+                <th class="mono">Weakest Push</th>
+                <th class="mono">Avg Push</th>
               </tr>
             </thead>
             <tbody>
-              {specs.conceptCriteria.map((c) => (
-                <tr>
-                  <td>{c.criterion}</td>
-                  <td class="highlight mono">{c.winner} / 3</td>
-                  <td class="mono">{c.pm_both} / 3</td>
-                  <td class="mono">{c.em_carriage_track} / 3</td>
-                  <td class="mono">{c.em_both} / 3</td>
+              {specs.bobbinOptions.map((opt) => (
+                <tr class={opt.winner ? 'total-row' : ''}>
+                  <td class={opt.winner ? 'highlight' : ''}><strong>{opt.name}</strong></td>
+                  <td class="mono">{opt.pitch_mm} mm</td>
+                  <td class="mono">{opt.coilsPerSqM}</td>
+                  <td class="mono">{opt.powerPerCoil_W} W</td>
+                  <td class="mono">{opt.platformPower_W ? `${opt.platformPower_W} W` : '—'}</td>
+                  <td class={`mono ${opt.minPush_N < 3.3 ? 'text-danger' : opt.winner ? 'highlight' : ''}`}>{opt.minPush_N} N</td>
+                  <td class={`mono ${opt.winner ? 'highlight' : ''}`}><strong>{opt.avgPush_N} N</strong></td>
                 </tr>
               ))}
-              <tr class="total-row">
-                <td><strong>Comprehensive Overall Score</strong></td>
-                <td class="highlight mono"><strong>73 / 100</strong></td>
-                <td class="mono"><strong>60 / 100</strong></td>
-                <td class="mono"><strong>56 / 100</strong></td>
-                <td class="mono"><strong>52 / 100</strong></td>
-              </tr>
             </tbody>
           </table>
           <p class="matrix-footnote mono">
-            Scored 1 (Poor) to 3 (Optimal). Total sums incorporate all 27 weighted system constraints from the concept selection matrix.
+            Rolling resistance threshold: 1.9–3.3 N (μ = 0.05 on 3 kg bot + 8–36 N magnetic down-pull). 50 mm pitch drops to 2.3 N between coils (fails); 20 mm needs 2,025 coils/m² (&gt;2× drivers); 30 mm matches the 30 mm magnet blocks.
           </p>
         </div>
       </details>
     </div>
-    <!-- Enhanced Hardware Circuit & Track Architecture Schematic (from Excalidraw / Obsidian design) -->
+
+    <!-- Hardware Circuit & Planar Matrix Architecture Schematic -->
     <div class="panel schematic-panel reveal">
       <div class="schematic-header">
         <div>
-          <span class="mono section-label">// DETAILED ELECTRICAL & HARDWARE ARCHITECTURE</span>
-          <h3 class="schematic-title">Track Circuit & I/O Commutation Schematic</h3>
+          <span class="mono section-label">// ELECTRICAL & SWITCHING ARCHITECTURE</span>
+          <h3 class="schematic-title">Planar Coil Matrix &amp; ±3 A H-Bridge Commutation</h3>
           <p class="schematic-sub mono">
-            Comprehensive power routing, driver matrix, and sensor topology: 230V AC mains → 24V/41A SMPS → 50A Fuse & E-Stop → DC Terminal Block & Ground Bus → 5 H-Bridge Drivers with inline current monitoring → Dual-rail stator coils with interlaced NTC thermistors and A3144 Hall-effect position sensors, governed by an STM32F411 Black Pill and I/O Expansion Module.
+            Every coil that helps the push receives ±3 A with the sign that pushes forward. Under full helpful-coil switching, 27–34 coils are energized (118 W); under selective ≥25%-gain switching, only 8–20 coils fire (~70 W) while still keeping a 7.1 N minimum push.
           </p>
         </div>
         <div class="schematic-legend mono">
-          <div class="leg-item"><span class="leg-line leg-track"></span><span>Dual Track Rail</span></div>
-          <div class="leg-item"><span class="leg-line leg-vcc"></span><span>24V / 5V VCC</span></div>
+          <div class="leg-item"><span class="leg-line leg-track"></span><span>Coil Matrix Bus</span></div>
+          <div class="leg-item"><span class="leg-line leg-vcc"></span><span>Power Supply</span></div>
           <div class="leg-item"><span class="leg-line leg-gnd"></span><span>Common GND</span></div>
-          <div class="leg-item"><span class="leg-line leg-ctrl"></span><span>Control / Sense IN</span></div>
+          <div class="leg-item"><span class="leg-line leg-ctrl"></span><span>±3 A Sign Ctrl</span></div>
           <div class="leg-item"><span class="leg-line leg-curr"></span><span>Current Loop</span></div>
         </div>
       </div>
@@ -372,19 +370,19 @@ import specs from '../content/specs.json';
         <div class="breakdown-col">
           <h4 class="col-title mono">// 01 · Power Distribution & Protection</h4>
           <p class="col-desc">
-            Incoming 230V AC is rectified and stabilized through an industrial <strong>24V / 41A SMPS</strong>. Protection is enforced by an inline <strong>41A/50A main fuse</strong> and emergency disconnect before reaching the heavy-gauge 24V DC terminal block and ground bus. A <strong>24V → 5V buck converter</strong> isolates logic supply rails from driver transients.
+            DC bus power feeds the planar H-bridge array with inline overcurrent protection and hardware E-stop disconnect, while a step-down buck stage isolates microcontroller logic from inductive switching transients (~0.4 mH coils, ~1 ms rise time).
           </p>
         </div>
         <div class="breakdown-col">
-          <h4 class="col-title mono">// 02 · Driver & Coil Array Topology</h4>
+          <h4 class="col-title mono">// 02 · Bidirectional ±3 A Coil Array</h4>
           <p class="col-desc">
-            Individual dual H-bridge modules regulate bipolar current flow across opposing stator coils along the dual track extrusion. Each branch is equipped with high-side/low-side <strong>current sensors</strong> for overcurrent protection, alongside <strong>NTC thermistors</strong> bonded to coil bobbins to monitor thermal saturation under continuous PWM duty.
+            Each 30 × 30 × 20 mm coil (0.41 Ω, 3.7 W at 3 A) is driven bipolarly via H-bridge stages mounted over a 0.5 mm mild steel backplate. Selective switching activates only coils delivering ≥25% of best gain (8–20 coils, ~70 W).
           </p>
         </div>
         <div class="breakdown-col">
-          <h4 class="col-title mono">// 03 · Position Decoding & Commutation</h4>
+          <h4 class="col-title mono">// 03 · 2D Halbach Position Commutation</h4>
           <p class="col-desc">
-            Discrete <strong>A3144 Hall-effect magnetic sensors</strong> positioned between coil intervals decode real-time mover displacement. The <strong>STM32F411 microcontroller</strong>, assisted by a dedicated high-density <strong>I/O expansion module</strong>, computes sequential coil zone hand-offs with sub-millisecond commutation interrupts.
+            Position feedback locates the 4 × 4 ferrite Halbach bot across the 32 mm coil pitch. The <strong>STM32 controller</strong> assigns ±3 A polarity per helpful coil to generate continuous thrust along X, Y, or 45° diagonal paths.
           </p>
         </div>
       </div>

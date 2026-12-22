@@ -1,17 +1,17 @@
 ---
 ---
 
-<div class="fixed-track-container" id="fixed-scroll-track" role="region" aria-label="3-metre linear track travel indicator">
+<div class="fixed-track-container" id="fixed-scroll-track" role="region" aria-label="1-metre planar axis travel indicator">
   <div class="track-wrapper">
-    <!-- 30 Stator Coils distributed across the full track -->
+    <!-- 31 Stator Coils distributed across 1.0 m axis @ 32 mm pitch -->
     <div class="stator-rail" id="stator-rail">
       <div class="rail-glow-line" id="rail-glow-line"></div>
       <div class="coils-array" id="coils-array">
-        {Array.from({ length: 30 }).map((_, i) => (
+        {Array.from({ length: 31 }).map((_, i) => (
           <div 
-            class={`coil-tick ${i === 0 ? 'tick-major tick-a' : i === 14 ? 'tick-major tick-b' : i === 29 ? 'tick-major tick-c' : ''}`}
+            class={`coil-tick ${i === 0 ? 'tick-major tick-a' : i === 15 ? 'tick-major tick-b' : i === 30 ? 'tick-major tick-c' : ''}`}
             data-coil-idx={i}
-            title={`Coil ${i + 1} (${((i / 29) * 3).toFixed(2)} m)`}
+            title={`Coil ${i + 1} (${((i / 30) * 1.0).toFixed(2)} m)`}
           >
             <span class="coil-bar"></span>
           </div>
@@ -47,19 +47,19 @@
       </div>
     </div>
 
-    <!-- Station Distance Callouts (Full Width: 0.0m to 3.0m) -->
+    <!-- Station Distance Callouts (1.00 m Planar Axis: 31 coils @ 32 mm pitch) -->
     <div class="track-stations-row mono">
       <div class="station-mark station-start">
         <span class="station-indicator"></span>
-        <span class="station-label">PT A · 0.0m</span>
+        <span class="station-label">X0 · 0.00m</span>
       </div>
       <div class="station-mark station-mid">
         <span class="station-indicator"></span>
-        <span class="station-label">PT B · 1.5m</span>
+        <span class="station-label">MID · 0.50m</span>
       </div>
       <div class="station-mark station-end">
         <span class="station-indicator"></span>
-        <span class="station-label">PT C · 3.0m</span>
+        <span class="station-label">X31 · 1.00m</span>
       </div>
     </div>
   </div>
@@ -380,12 +380,12 @@
       railGlow.style.width = `${percent}%`;
       carrier.style.left = `${percent}%`;
 
-      // 3.0 m track distance calculation
-      const dist = (ratio * 3.0).toFixed(2);
+      // 1.0 m planar axis distance calculation
+      const dist = (ratio * 1.0).toFixed(2);
       if (distText) distText.textContent = `${dist} m`;
 
-      // 30 coils calculation (0 to 29)
-      const activeIdx = Math.min(Math.floor(ratio * 30), 29);
+      // 31 coils calculation (0 to 30)
+      const activeIdx = Math.min(Math.floor(ratio * 31), 30);
       if (coilText) {
         const paddedCoil = String(activeIdx + 1).padStart(2, '0');
         coilText.textContent = `COIL #${paddedCoil}`;

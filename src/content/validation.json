@@ -1,53 +1,63 @@
 {
   "testPoints": [
-    { "id": "A", "label": "Point A", "position_m": 0.0, "description": "Home / start position" },
-    { "id": "B", "label": "Point B", "position_m": 1.5, "description": "Mid-track hold station" },
-    { "id": "C", "label": "Point C", "position_m": 3.0, "description": "End-track position" }
+    { "id": "A", "label": "Origin (0.00 m)", "position_m": 0.0, "description": "Tile start / Home reference" },
+    { "id": "B", "label": "Mid-Plane (0.50 m)", "position_m": 0.5, "description": "Center station hold" },
+    { "id": "C", "label": "Edge (1.00 m)", "position_m": 1.0, "description": "31st coil boundary" }
   ],
   "testCases": [
     {
-      "id": "TC-AMF-001",
-      "title": "Traversal A → B",
-      "description": "Verify motion initiation, coil hand-off, and mid-track holding at Point B under 1.0 kg load.",
+      "id": "TC-PMT-001",
+      "title": "3 × 3 Coil Tile Bench Push Test",
+      "description": "Measure static and dynamic push of one 4 × 4 ferrite Halbach bot over a 3 × 3 coil tile on the bench and compare against the 2D field model.",
       "status": "PENDING",
       "criteria": [
-        { "metric": "Motion start", "target": "< 100 ms", "step": "1.1" },
-        { "metric": "SMPS current spike", "target": "< 12 A", "step": "1.1" },
-        { "metric": "Coil duty cycle", "target": "< 15%", "step": "1.2" },
-        { "metric": "Stopping position error", "target": "≤ ±2.0 mm", "step": "1.4" }
+        { "metric": "Model agreement tolerance", "target": "±25% vs field model", "step": "1.1" },
+        { "metric": "Air gap (magnet to coil top)", "target": "5.0 mm", "step": "1.2" },
+        { "metric": "Coil drive current", "target": "±3.0 A", "step": "1.3" },
+        { "metric": "Coil resistance @ 20 °C", "target": "0.41 Ω (0.4 mH)", "step": "1.4" }
       ]
     },
     {
-      "id": "TC-AMF-002",
-      "title": "Traversal B → C",
-      "description": "Verify re-acceleration from station hold, end-stop approach, and physical containment.",
+      "id": "TC-PMT-002",
+      "title": "X / Y Axis Minimum Push & Rolling Margin",
+      "description": "Verify push force stays between 11.2 N and 21.7 N along x and y at 3 A against 1.9–3.3 N rolling resistance (3 kg total mass).",
       "status": "PENDING",
       "criteria": [
-        { "metric": "Coil temperature", "target": "< 50 °C", "step": "2.2" },
-        { "metric": "Stopping position error", "target": "≤ ±2.0 mm", "step": "2.4" }
+        { "metric": "Weakest push (x / y)", "target": "≥ 11.2 N (3.4× margin)", "step": "2.1" },
+        { "metric": "Average push", "target": "16.3 N", "step": "2.2" },
+        { "metric": "Rolling resistance (μ=0.05)", "target": "1.9 – 3.3 N", "step": "2.3" },
+        { "metric": "Minimum acceleration", "target": "≥ 2.6 m/s²", "step": "2.4" }
       ]
     },
     {
-      "id": "TC-AMF-003",
-      "title": "Full Reversal C → A",
-      "description": "Verify bidirectional polarity switching and full 3-metre continuous reverse travel.",
+      "id": "TC-PMT-003",
+      "title": "Diagonal (45°) Omnidirectional Motion",
+      "description": "Verify smooth start from rest and continuous diagonal traversal across coil pitches using ±3 A sign-switched commutation.",
       "status": "PENDING",
       "criteria": [
-        { "metric": "Return speed", "target": "≥ 0.5 m/s", "step": "3.2" },
-        { "metric": "Return-to-home repeatability", "target": "≤ ±1.0 mm", "step": "3.3" }
+        { "metric": "Weakest push (45° diag)", "target": "11.4 N (max 20.7 N)", "step": "3.1" },
+        { "metric": "2× friction margin (μ=0.1)", "target": "1.7× (vs 6.6 N)", "step": "3.2" },
+        { "metric": "Current rise time", "target": "~1 ms", "step": "3.3" }
       ]
     },
     {
-      "id": "TC-AMF-004",
-      "title": "10-Cycle Endurance",
-      "description": "Validate multi-loop continuous reliability and thermal limits under sustained duty.",
+      "id": "TC-PMT-004",
+      "title": "Selective Coil Switching & Thermal Budget",
+      "description": "Validate switching only coils with ≥25% of best gain to cut platform power from 118 W (27–34 coils) to ~70 W (8–20 coils).",
       "status": "PENDING",
       "criteria": [
-        { "metric": "Loops completed", "target": "10 / 10", "step": "4.1" },
-        { "metric": "Peak coil temperature", "target": "≤ 60 °C", "step": "4.2" },
-        { "metric": "Bus voltage drop", "target": "≤ 5% (≥ 22.8 V)", "step": "4.3" },
-        { "metric": "Peak current", "target": "≤ 16 A", "step": "4.3" }
+        { "metric": "Selective min push", "target": "≥ 7.1 N (> 3.3 N need)", "step": "4.1" },
+        { "metric": "Selective platform power", "target": "~70 W (vs 118 W)", "step": "4.2" },
+        { "metric": "Power per active coil @ 3 A", "target": "3.7 W", "step": "4.3" },
+        { "metric": "0.5 mm steel plate", "target": "Saturates > ~2 A", "step": "4.4" }
       ]
     }
+  ],
+  "limitsAndChecks": [
+    "The core model is a linear-plus-saturation estimate; treat forces as ±25% until an FEM run or bench test confirms them.",
+    "Forces are static: the model ignores eddy currents, back-EMF, and the ~1 ms current rise time.",
+    "Switching every helpful coil puts 27–34 coils on at once (118 W); keeping only coils with ≥25% of best gain uses 8–20 coils (~70 W) and leaves a 7.1 N minimum push.",
+    "The 0.5 mm mild steel backplate saturates near the cores above ~2 A, which is accounted for in the 3 A model.",
+    "Immediate next step: measure the push of one 4 × 4 Halbach bot over a 3 × 3 coil tile on the bench and compare with field model numbers."
   ]
 }
